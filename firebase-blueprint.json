@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "icon": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Electronics available for rent",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "pricePerDay": { "type": "number" },
+        "deposit": { "type": "number" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "stock": { "type": "integer" },
+        "status": { "type": "string", "enum": ["available", "maintenance", "out_of_stock"] },
+        "specifications": { "type": "object" },
+        "averageRating": { "type": "number" },
+        "reviewCount": { "type": "integer" }
+      },
+      "required": ["id", "name", "categoryId", "pricePerDay", "stock", "status"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Rental bookings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "active", "returned", "cancelled"] },
+        "paymentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productId", "startDate", "endDate", "totalPrice", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Product reviews",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productId", "rating"]
+    }
+  },
+  "firestore": {
+    "users": {
+        "schema": "User",
+        "description": "User profiles"
+    },
+    "categories": {
+        "schema": "Category",
+        "description": "Product categories"
+    },
+    "products": {
+        "schema": "Product",
+        "description": "Rental products"
+    },
+    "bookings": {
+        "schema": "Booking",
+        "description": "Rental bookings"
+    },
+    "reviews": {
+        "schema": "Review",
+        "description": "Product reviews"
+    }
+  }
+}
